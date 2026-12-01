@@ -1,0 +1,14 @@
+# Never committed: keep out of graphs whose reports are published.
+example-device/planning/
+# The dated graph reports themselves.
+dev-log/**/*-graph-report.md
+# Local assistant instructions, not project content.
+CLAUDE.md
+# PDF renders of design docs duplicate their Markdown source.
+dev-log/design-docs/*.pdf
+
+# Indico downloads (CMS slides, may be internal): never committed or graphed.
+indico_downloads/
+# OS and editor clutter.
+.DS_Store
+*~
