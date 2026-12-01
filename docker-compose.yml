@@ -1,0 +1,37 @@
+# Operations Orchestra: run-time wiring. From operations-orchestra/:
+#
+#   ORCHESTRA_SHIFTLIST=/path/to/shifts ORCHESTRA_PEOPLE=/path/to/people \
+#     docker compose -f utils/docker-compose.yml run --rm orchestra pytest -q
+#
+# The network is internal-only: containers on it can reach each other but not the
+# internet, so raw text cannot leave through this stack whatever is configured.
+# Personal data and model weights are bind-mounted read-only, never baked in.
+
+name: operations-orchestra
+
+services:
+  orchestra:
+    image: operations-orchestra
+    build:
+      context: ..
+      dockerfile: utils/Dockerfile
+    networks: [internal]
+    read_only: true
+    tmpfs: [/tmp]
+    volumes:
+      - ${ORCHESTRA_SHIFTLIST:?set ORCHESTRA_SHIFTLIST to the folder of shift YAML files}:/run/orchestra/shiftlist:ro
+      - ${ORCHESTRA_PEOPLE:?set ORCHESTRA_PEOPLE to the folder holding the people directory and overlay}:/run/orchestra/people:ro
+
+  # Pass-2 model sidecar: added once the team vote picks an option (design doc,
+  # "Open: pass-2 model choice"). For option A it would look like:
+  #
+  # model:
+  #   image: ghcr.io/ggml-org/llama.cpp:server
+  #   command: ["-m", "/models/<model>.gguf", "--host", "0.0.0.0", "--port", "8080"]
+  #   networks: [internal]
+  #   volumes:
+  #     - ${ORCHESTRA_MODELS:?set ORCHESTRA_MODELS}:/models:ro
+
+networks:
+  internal:
+    internal: true
