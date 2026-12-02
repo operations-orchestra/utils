@@ -40,7 +40,7 @@ RUN pixi shell-hook --locked -e default -s bash > /opt/orchestra/shell-hook.sh \
 # Fail the build early if a package cannot be imported, the spaCy pipeline
 # (en_core_web_sm, pinned in pixi.lock) does not load, or the suite is red.
 RUN bash -c 'source /opt/orchestra/shell-hook.sh \
- && python -c "import utils, aggregator, anonymizer, summarizer, sparsifier, orchestrator, adapters.base, rapidfuzz, yaml, text_anonymizer" \
+ && python -c "import utils, aggregator, anonymizer, summarizer, sparsifier, orchestrator, adapters.base, rapidfuzz, yaml, spacy" \
  && python -c "import spacy; spacy.load(\"en_core_web_sm\")" \
  && pytest -q -p no:cacheprovider'
 
