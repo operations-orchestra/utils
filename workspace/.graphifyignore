@@ -12,3 +12,13 @@ indico_downloads/
 # OS and editor clutter.
 .DS_Store
 *~
+
+# The graph covers code only (decided 2026-12-02): no docs, data or config files.
+*.md
+*.yaml
+*.yml
+*.toml
+*.html
+*.pdf
+*.json
+*.txt
