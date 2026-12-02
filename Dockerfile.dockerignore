@@ -1,0 +1,44 @@
+# Used by BuildKit for `docker build -f utils/Dockerfile .` from operations-orchestra/.
+# ALLOWLIST: ignore everything, then admit only the component repositories' code.
+# Anything personal (shift list, people directory, overlay), model weights, dev-log,
+# planning/ and graph output therefore never enters the build context.
+*
+
+!aggregator/
+!anonymizer/
+!orchestrator/
+!sparsifier/
+!summarizer/
+!utils/
+!example-device/
+
+# Re-exclude, inside the admitted repositories:
+**/.git
+**/.pixi
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/*.egg-info
+**/.DS_Store
+**/*~
+**/*.swp
+**/indico_downloads
+example-device/planning
+example-device/out
+example-device/config/llm.yaml
+**/*.db
+
+# Personal data: the real shift list, people directory and overlay. Only the
+# synthetic *.example.yaml files are allowed in.
+**/shiftlist
+**/shiftlists
+**/shifts
+**/people.yaml
+**/people.overlay.yaml
+**/*overlay*.yaml
+!**/*.example.yaml
+
+# Model weights are mounted, never copied.
+**/*.gguf
+**/*.safetensors
+**/*.bin
