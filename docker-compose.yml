@@ -1,6 +1,6 @@
 # Operations Orchestra: run-time wiring. From operations-orchestra/:
 #
-#   ORCHESTRA_SHIFTLIST=/path/to/shifts ORCHESTRA_PEOPLE=/path/to/people \
+#   ORCHESTRA_SHIFTLIST=/path/to/shifts ORCHESTRA_ONCALL=/path/to/oncall ORCHESTRA_PEOPLE=/path/to/people \
 #     docker compose -f utils/docker-compose.yml run --rm orchestra pytest -q
 #
 # The network is internal-only: containers on it can reach each other but not the
@@ -20,6 +20,7 @@ services:
     tmpfs: [/tmp]
     volumes:
       - ${ORCHESTRA_SHIFTLIST:?set ORCHESTRA_SHIFTLIST to the folder of shift YAML files}:/run/orchestra/shiftlist:ro
+      - ${ORCHESTRA_ONCALL:?set ORCHESTRA_ONCALL to the folder of on-call YAML files}:/run/orchestra/oncall:ro
       - ${ORCHESTRA_PEOPLE:?set ORCHESTRA_PEOPLE to the folder holding the people directory and overlay}:/run/orchestra/people:ro
 
   # Pass-2 model sidecar: added once the team vote picks an option (design doc,

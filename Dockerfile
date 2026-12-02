@@ -52,10 +52,11 @@ COPY --from=build /opt/orchestra /opt/orchestra
 # Run as an unprivileged user. Mount points for run-time data are created empty
 # and owned by that user; the real data is mounted read-only over them.
 RUN useradd --create-home --uid 10001 orchestra \
- && mkdir -p /run/orchestra/shiftlist /run/orchestra/people /models \
+ && mkdir -p /run/orchestra/shiftlist /run/orchestra/oncall /run/orchestra/people /models \
  && chown -R orchestra:orchestra /run/orchestra
 
 ENV ORCHESTRA_SHIFTLIST=/run/orchestra/shiftlist \
+    ORCHESTRA_ONCALL=/run/orchestra/oncall \
     ORCHESTRA_PEOPLE=/run/orchestra/people \
     PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
