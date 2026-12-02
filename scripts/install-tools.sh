@@ -115,4 +115,4 @@ if [ -n "$problems" ]; then
   exit 1
 fi
 echo "Tools ready. Next: git config --global orchestra.member <your dev-log folder>"
-echo "Then build the graph once from $ROOT: open Claude Code there and run /graphify ."
+echo "Then build the code graph once: cd $ROOT && graphify update ."
