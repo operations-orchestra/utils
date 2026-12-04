@@ -1,19 +1,9 @@
-"""Shared definitions for the Operations Orchestra: the entry envelope and time helpers.
+"""Shared helpers for the Operations Orchestra: time helpers, the local model client and test stubs.
 
-Everything else (aggregator, orchestrator, example_device, and the feed skeletons)
-depends on this package and on nothing below it.
+The shared data shapes (the entry envelope, raw records, the store) live in the ``record``
+repository. Everything else (aggregator, orchestrator, example_device, and the feed skeletons)
+may depend on this package.
 """
-from .entry import (
-    Entry,
-    KINDS,
-    RECORD_CLASSES,
-    REVIEW_STATUSES,
-    LINK_TYPES,
-    LINK_STATUSES,
-)
 from .timeutil import from_iso, to_iso, overlaps, HOUR, DAY, MINUTE
 
-__all__ = [
-    "Entry", "KINDS", "RECORD_CLASSES", "REVIEW_STATUSES", "LINK_TYPES", "LINK_STATUSES",
-    "from_iso", "to_iso", "overlaps", "HOUR", "DAY", "MINUTE",
-]
+__all__ = ["from_iso", "to_iso", "overlaps", "HOUR", "DAY", "MINUTE"]

@@ -4,6 +4,7 @@
 # planning/ and graph output therefore never enters the build context.
 *
 
+!record/
 !aggregator/
 !anonymizer/
 !orchestrator/

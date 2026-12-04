@@ -41,7 +41,7 @@ RUN pixi shell-hook --locked -e default -s bash > /opt/orchestra/shell-hook.sh \
 # (en_core_web_sm, and en_core_web_trf, the Pass 2 default, both pinned in
 # pixi.lock) does not load, torch is not the CPU build, or the suite is red.
 RUN bash -c 'source /opt/orchestra/shell-hook.sh \
- && python -c "import utils, aggregator, anonymizer, summarizer, sparsifier, orchestrator, adapters.base, rapidfuzz, yaml, spacy, torch, spacy_curated_transformers" \
+ && python -c "import record, utils, aggregator, anonymizer, summarizer, sparsifier, orchestrator, adapters.base, rapidfuzz, yaml, spacy, torch, spacy_curated_transformers" \
  && python -c "import spacy; spacy.load(\"en_core_web_sm\"); spacy.load(\"en_core_web_trf\")" \
  && python -c "import torch; assert not torch.cuda.is_available()" \
  && pytest -q -p no:cacheprovider'

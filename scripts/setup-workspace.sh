@@ -16,7 +16,7 @@
 set -euo pipefail
 
 ORG="operations-orchestra"
-REPOS="aggregator anonymizer dev-log example-device orchestrator sparsifier summarizer utils"
+REPOS="aggregator anonymizer dev-log example-device orchestrator record sparsifier summarizer utils"
 
 PROTOCOL="ssh"
 FORCE=0
